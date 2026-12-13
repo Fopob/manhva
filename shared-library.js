@@ -32,11 +32,11 @@ function mount() {
       #sharedLibrary .nm-card{cursor:pointer;transition:transform .18s,border-color .18s}
       #sharedLibrary .nm-card:hover{transform:translateY(-3px);border-color:#8064ad}
       #sharedLibrary .nm-card:focus-visible,#sharedLibrary button:focus-visible{outline:2px solid #c5a5ff;outline-offset:3px}
-      #sharedLibrary .nm-reader{background:#05060a;max-width:980px;margin:0 auto;border-radius:12px;overflow:hidden;min-height:180px;transition:background .2s}
+      #sharedLibrary .nm-reader{background:#05060a;width:100%;max-width:980px;margin:0 auto;border-radius:12px;overflow:auto;min-height:180px;transition:background .2s}
       #sharedLibrary .nm-reader.theme-dark{background:#111522}
       #sharedLibrary .nm-reader.theme-black{background:#000}
       #sharedLibrary .nm-reader.theme-light{background:#e8e8ed}
-      #sharedLibrary .nm-page{display:block;width:var(--nm-page-width,100%);max-width:100%;height:auto;margin:0 auto 5px;transform:scale(var(--nm-image-scale,1));transform-origin:top center}
+      #sharedLibrary .nm-page{display:block;width:var(--nm-effective-page-width,var(--nm-page-width,100%));max-width:none;height:auto;margin:0 auto 5px}
       #sharedLibrary .nm-reader.theme-light .nm-page{box-shadow:0 0 0 1px #bbb}
       #sharedLibrary .nm-thumbs{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 10px}
       #sharedLibrary .nm-thumb{width:62px;height:84px;flex:none;object-fit:cover;border:2px solid transparent;border-radius:7px;cursor:pointer;background:#252a3b}
@@ -57,7 +57,7 @@ function mount() {
       #sharedLibrary .nm-card .nm-card-progress{height:3px;background:#30364c}
       #sharedLibrary .nm-card .nm-card-progress i{display:block;height:100%;background:#b991ff}
       #sharedLibrary .nm-reader:fullscreen{max-width:none;width:100vw;height:100vh;overflow:auto;border-radius:0;padding:12px}
-      @media(max-width:600px){#sharedLibrary .nm-search{max-width:none;width:100%}#sharedLibrary .nm-page{width:var(--nm-page-width,100%);max-width:100%}#sharedLibrary .nm-reader-toolbar{gap:6px}}
+      @media(max-width:600px){#sharedLibrary .nm-search{max-width:none;width:100%}#sharedLibrary .nm-reader-toolbar{gap:6px}}
     </style>
     <div class="toolbar" style="margin-top:34px">
       <div><div class="eyebrow">СООБЩЕСТВО NIGHTMANGA</div><h2 class="heading">Общая библиотека</h2>
@@ -253,9 +253,7 @@ async function submitManga() {
 async function loadBookPages(bookId) {
   const { data, error } = await sb.from('manga_pages').select('id,storage_path,page_order').eq('manga_id',bookId).order('page_order',{ascending:true});
   if (error) throw error;
-  const result = [];
-  for (const p of (data || [])) result.push({...p,url:await imageUrl(p.storage_path)});
-  return result;
+  return Promise.all((data || []).map(async p => ({...p,url:await imageUrl(p.storage_path)})));
 }
 async function openReader(book) {
   currentBook = book; currentPages = []; currentIndex = 0; readerMode = 'long';
@@ -280,7 +278,7 @@ function applyReaderStyle() {
   const el = $('nmReader');
   el.className = 'nm-reader theme-'+readerTheme;
   el.style.setProperty('--nm-page-width',pageWidth+'%');
-  el.style.setProperty('--nm-image-scale',imageScale/100);
+  el.style.setProperty('--nm-effective-page-width',(pageWidth*imageScale/100)+'%');
 }
 function renderReader() {
   releaseReaderUrls();
