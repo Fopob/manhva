@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0c14">
 <title>NightManga — библиотека манхвы</title>
-<style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9XXBP6an4s6-3PDRIl-S8S3xLw2D2N1ezFGoRVihu6ioclE59UGsWSoromHdOvBgxW54KsQ5RWemJUUv8B8hltkWCQvggvmeAc-m2Uu7VgQmGVNNp7Pfn3hDa9-HxG6f3dDx4jWti1o8kzDoMJQAMo55a3NiKEezZGapg3jeIBvd3QdKOs4IwkihptCdTJuZgAdTh63WIxqQHrsZ60jaDT0jFM3TfOv0Zt4sOP3KwUS8IeCOUH7kykHQQVRDLSC4wTD-NWgrLlRwgWHQ-eknnWjxm9MCISHMjghHmGSPQFueOqkNzQqMOyaQVv1X8edDyzpTloRKZ-hLNCNoeK3JRuiPSLzVfuWWdA4HhOiD-ApfCbgZ-xAjFrA3DJMN2vhWUd-GvVo563g-FyqCtPUw5nRp0MvgyDrFXpMFOj-KPRLuPyX86-x-GxqighVSAaAyi_j2fDxpwsPl20wT6YZW4QksS_8Aaq4s7pHNJTIEs3JVX8UQRnszbCw60OCL2g4vS0luUd9hxFiXKOGHfwvMud966vJifceG9MWaOM6izAK8UdSgW2gJ71KHEJGvIKfWEmROUM3kF7XQTkrBzzFKeZB4pzE8ynVAGS7ehjoe3UJ9RqVfnixl37CGvB0DaM75-0dFLWARQifebBarBgAWeGt_Ds3lfQjNssromYyrb5NhFDPBAT2uaE665oJrAggU" charset="UTF-8"></script><style>
 :root{color-scheme:dark;--bg:#0b0c14;--panel:#151827;--panel2:#1d2234;--line:#30364c;--text:#f4f1fb;--muted:#a6abc0;--accent:#b991ff;--accent2:#7952bb;--danger:#e68b9c}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292044 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 button,input{font:inherit}button{cursor:pointer;color:inherit}.topbar{position:sticky;top:0;z-index:5;background:#0b0c14eF;backdrop-filter:blur(16px);border-bottom:1px solid #292e40;padding:14px clamp(14px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -21,7 +21,14 @@ input[type=text]{width:100%;background:#0d1120;border:1px solid #424963;border-r
 .reader{background:#05060a;max-width:780px;margin:0 auto;border-radius:12px;overflow:hidden;min-height:180px}.page{display:block;width:100%;height:auto;margin:0 auto 5px}.reader-empty{padding:40px 15px;text-align:center;color:var(--muted)}.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px auto;max-width:780px}.navrow span{color:var(--muted);font-size:13px}.foot{text-align:center;color:#777f99;font-size:11px;margin-top:45px}
 dialog{background:#171b2b;color:var(--text);border:1px solid #55506c;border-radius:16px;width:min(460px,calc(100% - 28px));padding:20px;box-shadow:0 25px 100px #000a}dialog::backdrop{background:#05060acc;backdrop-filter:blur(4px)}.fieldlabel{display:block;font-size:13px;margin:12px 0 6px}.dialogactions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;background:#30234a;border:1px solid #8e6ab9;padding:11px 16px;border-radius:11px;box-shadow:0 8px 30px #0008;max-width:90vw}
-@media(max-width:520px){.wrap{margin-top:20px}.cover{height:170px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{padding:9px 11px}.topbar{padding:11px 14px}}
+.reader-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0 16px}
+.reader-tool{background:#151827;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.reader-tool label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.reader-tool input[type=range]{width:100%;accent-color:var(--accent)}
+.reader-tool select{width:100%;background:#0d1120;border:1px solid #424963;border-radius:8px;padding:8px;color:var(--text)}
+.reader{--page-width:100%;--reader-bg:#05060a;width:100%;max-width:780px;background:var(--reader-bg);transition:max-width .15s,background .15s}
+.page{width:var(--page-width)}
+@media(max-width:520px){.wrap{margin-top:20px}.cover{height:170px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{padding:9px 11px}.topbar{padding:11px 14px}.reader-tools{grid-template-columns:1fr 1fr}.reader-tool:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -48,6 +55,12 @@ dialog{background:#171b2b;color:var(--text);border:1px solid #55506c;border-radi
    <div id="thumbs" class="thumbs"></div>
   </div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0"><span class="muted" style="font-size:13px">Режим просмотра</span><button class="btn secondary" id="modeBtn">Показать выбранную</button></div>
+  <div class="reader-tools" aria-label="Настройки читалки">
+   <div class="reader-tool"><label for="pageWidth"><span>Ширина изображения</span><strong id="pageWidthValue">100%</strong></label><input id="pageWidth" type="range" min="40" max="100" step="1" value="100"></div>
+   <div class="reader-tool"><label for="readerScale"><span>Ширина области читалки</span><strong id="readerScaleValue">100%</strong></label><input id="readerScale" type="range" min="60" max="140" step="5" value="100"></div>
+   <div class="reader-tool"><label for="readerBackground"><span>Фон вокруг страниц</span></label><select id="readerBackground"><option value="#05060a">Чёрный</option><option value="#171b2b">Тёмно-синий</option><option value="#252525">Серый</option><option value="#eeeeee">Светлый</option></select></div>
+   <div class="reader-tool" style="display:flex;align-items:end"><button class="btn secondary" id="resetReaderSettings" style="width:100%">Сбросить настройки</button></div>
+  </div>
   <div id="reader" class="reader"></div>
   <div class="navrow"><button class="btn secondary" id="prevBtn">← Назад</button><span id="position">0 / 0</span><button class="btn secondary" id="nextBtn">Вперёд →</button></div>
   <div style="text-align:center"><button id="removePageBtn" class="btn danger" style="font-size:12px;padding:7px 11px">Удалить выбранную страницу</button></div>
@@ -66,6 +79,29 @@ dialog{background:#171b2b;color:var(--text);border:1px solid #55506c;border-radi
 const $=id=>document.getElementById(id);
 const DB_NAME='nightmanga-db',DB_VERSION=1;
 let db=null,books=[],activeBook=null,pages=[],activeIndex=0,allMode=true,objectUrls=[];
+const readerDefaults={width:100,scale:100,background:'#05060a'};
+let readerSettings={...readerDefaults};
+function applyReaderSettings(){
+ const reader=$('reader');
+ reader.style.setProperty('--page-width',readerSettings.width+'%');
+ reader.style.maxWidth='min(calc(780px * '+(readerSettings.scale/100)+'), 100%)';
+ reader.style.setProperty('--reader-bg',readerSettings.background);
+ $('pageWidth').value=readerSettings.width;$('pageWidthValue').textContent=readerSettings.width+'%';
+ $('readerScale').value=readerSettings.scale;$('readerScaleValue').textContent=readerSettings.scale+'%';
+ $('readerBackground').value=readerSettings.background;
+}
+function saveReaderSettings(){
+ try{localStorage.setItem('nightmanga-reader-settings',JSON.stringify(readerSettings))}catch(e){}
+ applyReaderSettings();
+}
+try{
+ const saved=JSON.parse(localStorage.getItem('nightmanga-reader-settings')||'null');
+ if(saved&&typeof saved==='object'){
+  readerSettings.width=Math.min(100,Math.max(40,Number(saved.width)||100));
+  readerSettings.scale=Math.min(140,Math.max(60,Number(saved.scale)||100));
+  if(['#05060a','#171b2b','#252525','#eeeeee'].includes(saved.background))readerSettings.background=saved.background;
+ }
+}catch(e){}
 const request=indexedDB.open(DB_NAME,DB_VERSION);
 request.onupgradeneeded=()=>{const d=request.result;d.createObjectStore('books',{keyPath:'id'});d.createObjectStore('pages',{keyPath:'id'});};
 request.onsuccess=async()=>{db=request.result;await refreshBooks();};
@@ -95,7 +131,7 @@ $('createOpen').onclick=()=>{$('newTitle').value='';$('createDialog').showModal(
 $('cancelCreate').onclick=()=>$('createDialog').close();
 $('confirmCreate').onclick=async()=>{const title=$('newTitle').value.trim();if(!title){toast('Введи название манхвы.');return}const book={id:uid(),title,created:Date.now()};await save('books',book);$('createDialog').close();await refreshBooks();await openBook(book.id)};
 $('newTitle').addEventListener('keydown',e=>{if(e.key==='Enter')$('confirmCreate').click()});
-async function openBook(id){activeBook=books.find(b=>b.id===id);activeIndex=0;allMode=true;$('libraryView').classList.add('hidden');$('readerView').classList.remove('hidden');$('readerTitle').textContent=activeBook.title;await renderPages();window.scrollTo({top:0,behavior:'smooth'})}
+async function openBook(id){activeBook=books.find(b=>b.id===id);activeIndex=0;allMode=true;$('libraryView').classList.add('hidden');$('readerView').classList.remove('hidden');$('readerTitle').textContent=activeBook.title;applyReaderSettings();await renderPages();window.scrollTo({top:0,behavior:'smooth'})}
 $('backBtn').onclick=async()=>{releaseUrls();$('readerView').classList.add('hidden');$('libraryView').classList.remove('hidden');activeBook=null;await refreshBooks();window.scrollTo({top:0,behavior:'smooth'})};
 $('uploadBtn').onclick=()=>$('fileInput').click();
 $('fileInput').onchange=async e=>{
@@ -108,7 +144,7 @@ $('fileInput').onchange=async e=>{
 async function loadPages(){return (await getAll('pages')).filter(p=>p.bookId===activeBook.id).sort((a,b)=>a.order-b.order)}
 function releaseUrls(){objectUrls.forEach(URL.revokeObjectURL);objectUrls=[]}
 async function renderPages(){
- releaseUrls();pages=await loadPages();$('pageCount').textContent=pages.length+' изображений в этой манхве';$('thumbs').innerHTML='';$('reader').innerHTML='';
+ applyReaderSettings();releaseUrls();pages=await loadPages();$('pageCount').textContent=pages.length+' изображений в этой манхве';$('thumbs').innerHTML='';$('reader').innerHTML='';
  if(activeIndex>=pages.length)activeIndex=Math.max(0,pages.length-1);
  if(!pages.length){$('thumbs').innerHTML='<span class="muted">Пока нет страниц</span>';$('reader').innerHTML='<div class="reader-empty"><div style="font-size:36px">🖼️</div><p>Добавь несколько изображений сразу.<br>Они выстроятся в длинную ленту.</p></div>';$('position').textContent='0 / 0';$('prevBtn').disabled=true;$('nextBtn').disabled=true;return}
  pages.forEach((p,i)=>{
@@ -122,6 +158,11 @@ async function renderPages(){
  $('prevBtn').disabled=activeIndex===0;$('nextBtn').disabled=activeIndex===pages.length-1;
  $('modeBtn').textContent=allMode?'Показать выбранную':'Показать все страницы';
 }
+$('pageWidth').oninput=e=>{readerSettings.width=Number(e.target.value);saveReaderSettings()};
+$('readerScale').oninput=e=>{readerSettings.scale=Number(e.target.value);saveReaderSettings()};
+$('readerBackground').onchange=e=>{readerSettings.background=e.target.value;saveReaderSettings()};
+$('resetReaderSettings').onclick=()=>{readerSettings={...readerDefaults};saveReaderSettings();toast('Настройки читалки сброшены')};
+applyReaderSettings();
 $('modeBtn').onclick=()=>{allMode=!allMode;renderPages()};
 $('prevBtn').onclick=()=>{if(activeIndex>0){activeIndex--;allMode=false;renderPages()}};
 $('nextBtn').onclick=()=>{if(activeIndex<pages.length-1){activeIndex++;allMode=false;renderPages()}};
@@ -130,9 +171,7 @@ $('deleteBookBtn').onclick=async()=>{if(!confirm('Удалить манхву и
 })();
 </script>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="./supabase-config.js"></script>
-
 <script src="./shared-library.js"></script>
 </body>
 </html>
