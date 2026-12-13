@@ -41,7 +41,7 @@ function mount() {
       #sharedLibrary .nm-card .nm-card-progress{height:3px;background:#30364c}
       #sharedLibrary .nm-card .nm-card-progress i{display:block;height:100%;background:#b991ff}
       #sharedLibrary .nm-reader:fullscreen{max-width:none;width:100vw;height:100vh;overflow:auto;border-radius:0;padding:12px}
-      @media(max-width:600px){#sharedLibrary .nm-search{max-width:none;width:100%}#sharedLibrary .nm-page{width:100%}#sharedLibrary .nm-reader-toolbar{gap:6px}}
+      @media(max-width:600px){#sharedLibrary .nm-search{max-width:none;width:100%}#sharedLibrary .nm-page{width:var(--nm-page-width,100%);max-width:100%}#sharedLibrary .nm-reader-toolbar{gap:6px}}
     </style>
     <div class="toolbar" style="margin-top:34px">
       <div><div class="eyebrow">СООБЩЕСТВО NIGHTMANGA</div><h2 class="heading">Общая библиотека</h2>
@@ -142,17 +142,26 @@ async function renderCards(rows, target, mine = false) {
     const body = document.createElement('div'); body.className = 'cardbody';
     const state = mine ? (row.status === 'approved' ? 'Опубликована' : row.status === 'rejected' ? 'Отклонена' : 'Ожидает проверки') : '';
     body.innerHTML = `<div class="cardtitle">${esc(row.title)}</div><div class="small">${esc(row.description)}</div><div class="small">${state}</div>`;
-    const { data: pages } = await sb.from('manga_pages').select('storage_path').eq('manga_id', row.id).order('page_order').limit(1);
-    if (pages?.[0]) {
-      try { const img = document.createElement('img'); img.src = await imageUrl(pages[0].storage_path); img.alt = `Обложка: ${row.title}`; cover.replaceChildren(img); } catch {}
-    }
     if (!mine) {
       const hint = document.createElement('div'); hint.className = 'small'; hint.style.color = 'var(--accent)'; hint.textContent = 'Открыть для чтения →'; body.append(hint);
       const open = () => openReader(row);
       card.addEventListener('click',open);
       card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
     }
-    card.append(cover, body); el.append(card);
+    // Render the card immediately; load its cover independently so a slow Storage
+    // request cannot leave the public library looking empty.
+    card.append(cover, body);
+    el.append(card);
+    sb.from('manga_pages').select('storage_path').eq('manga_id', row.id).order('page_order').limit(1)
+      .then(async ({data: pages}) => {
+        if (!pages?.[0] || !cover.isConnected) return;
+        try {
+          const img = document.createElement('img');
+          img.src = await imageUrl(pages[0].storage_path);
+          img.alt = `Обложка: ${row.title}`;
+          if (cover.isConnected) cover.replaceChildren(img);
+        } catch {}
+      });
   }
 }
 function filterLibrary() {
