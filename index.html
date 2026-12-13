@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292044 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 button,input{font:inherit}button{cursor:pointer;color:inherit}.topbar{position:sticky;top:0;z-index:5;background:#0b0c14eF;backdrop-filter:blur(16px);border-bottom:1px solid #292e40;padding:14px clamp(14px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.11em}.brandmark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#8059c5,#34234f);font-size:21px}.brand span{color:var(--accent)}.subbrand{font-size:10px;color:var(--muted);letter-spacing:.18em;font-weight:600}
-.wrap{width:min(1120px,100% - 28px);margin:28px auto 70px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.2em;font-weight:800}.heading{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:5px 0}.muted{color:var(--muted)}.toolbar{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.wrap{width:min(1120px,100% - 28px);margin:28px auto 70px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.2em;font-weight:800}.heading{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:5px 0}.muted{color:var(--muted)}.toolbar{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:22px}.tabbar{display:flex;gap:8px;margin:0 0 22px;padding:5px;background:#121625;border:1px solid var(--line);border-radius:13px;width:max-content;max-width:100%}.tab-btn{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 16px;border-radius:9px;font-weight:750}.tab-btn.active{background:linear-gradient(135deg,#8159c3,#624195);border-color:#9a77d3;color:white;box-shadow:0 5px 16px #0003}.tab-panel.hidden{display:none!important}
 .btn{border:1px solid #9a77d3;background:linear-gradient(135deg,#8159c3,#624195);border-radius:10px;padding:10px 15px;font-weight:750;box-shadow:0 6px 20px #0003}.btn:hover{filter:brightness(1.12)}.btn.secondary{background:#20263a;border-color:#424963;box-shadow:none}.btn.danger{background:#3a202d;border-color:#78404f;color:#ffc4ce}.btn:disabled{opacity:.4;cursor:not-allowed}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:15px}.card{padding:0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.18s;min-width:0}.card:hover{transform:translateY(-3px);border-color:#8064ad}.cover{height:205px;background:linear-gradient(145deg,#29213f,#111625);display:grid;place-items:center;overflow:hidden;color:#c5a5ff;font-size:48px}.cover img{width:100%;height:100%;object-fit:cover}.cardbody{padding:13px}.cardtitle{font-weight:750;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted);margin-top:4px}
 .empty{border:1px dashed #555d77;border-radius:15px;padding:42px 18px;text-align:center;color:var(--muted);grid-column:1/-1}.empty .symbol{font-size:38px;margin-bottom:8px}
@@ -37,6 +37,8 @@ dialog{background:#171b2b;color:var(--text);border:1px solid #55506c;border-radi
  <div class="subbrand">PERSONAL READER</div>
 </header>
 <main class="wrap">
+ <nav class="tabbar" aria-label="Разделы библиотеки"><button type="button" class="tab-btn active" id="personalTabBtn" aria-selected="true">Моя библиотека</button><button type="button" class="tab-btn" id="sharedTabBtn" aria-selected="false">Общая библиотека</button></nav>
+ <div id="personalTab" class="tab-panel">
  <section id="libraryView">
   <div class="toolbar">
    <div><div class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</div><h1 class="heading">Библиотека</h1><div class="muted">Собирай манхвы и читай их в длинной вертикальной ленте.</div></div>
@@ -65,6 +67,8 @@ dialog{background:#171b2b;color:var(--text);border:1px solid #55506c;border-radi
   <div class="navrow"><button class="btn secondary" id="prevBtn">← Назад</button><span id="position">0 / 0</span><button class="btn secondary" id="nextBtn">Вперёд →</button></div>
   <div style="text-align:center"><button id="removePageBtn" class="btn danger" style="font-size:12px;padding:7px 11px">Удалить выбранную страницу</button></div>
  </section>
+ </div>
+ <section id="sharedLibraryTab" class="tab-panel hidden" aria-label="Общая библиотека"></section>
  <div class="foot">NIGHTMANGA · ТВОЁ ПРОСТРАНСТВО ДЛЯ ЧТЕНИЯ</div>
 </main>
 <dialog id="createDialog">
@@ -170,6 +174,9 @@ $('removePageBtn').onclick=async()=>{if(!pages.length)return;if(!confirm('Уда
 $('deleteBookBtn').onclick=async()=>{if(!confirm('Удалить манхву и все её изображения?'))return;for(const p of pages)await remove('pages',p.id);await remove('books',activeBook.id);releaseUrls();activeBook=null;$('readerView').classList.add('hidden');$('libraryView').classList.remove('hidden');await refreshBooks();toast('Манхва удалена')};
 })();
 </script>
+ <script>
+ (()=>{const personal=document.getElementById("personalTab"),shared=document.getElementById("sharedLibraryTab"),pBtn=document.getElementById("personalTabBtn"),sBtn=document.getElementById("sharedTabBtn");function selectTab(name){const isShared=name==="shared";personal.classList.toggle("hidden",isShared);shared.classList.toggle("hidden",!isShared);pBtn.classList.toggle("active",!isShared);sBtn.classList.toggle("active",isShared);pBtn.setAttribute("aria-selected",String(!isShared));sBtn.setAttribute("aria-selected",String(isShared));window.scrollTo({top:0,behavior:"smooth"});}pBtn.addEventListener("click",()=>selectTab("personal"));sBtn.addEventListener("click",()=>selectTab("shared"));})();
+ </script>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
 <script src="./shared-library.js?v=readerfix-20261214"></script>
