@@ -128,9 +128,9 @@ function mount() {
       <div class="small" style="text-align:center;margin:10px 0 28px">Клавиши ← и → — листать в режиме одной страницы · Home — к началу · End — к последней странице</div>
     </div>
     <h3 style="margin-top:26px">Мои отправки</h3><div id="nmMine" class="grid"><div class="muted">Войди, чтобы увидеть свои публикации.</div></div>`;
-  const main = document.querySelector('main.wrap');
-  const foot = main?.querySelector('.foot');
-  if (main) main.insertBefore(section, foot || null);
+  const target = document.getElementById('sharedLibraryTab');
+  if (target) target.append(section);
+  else { const main = document.querySelector('main.wrap'); const foot = main?.querySelector('.foot'); if (main) main.insertBefore(section, foot || null); }
 }
 function say(id, text) { const el = $(id); if (el) el.textContent = text || ''; }
 function busy(v) { ['nmLogin','nmSignup','nmSubmit'].forEach(id => { if ($(id)) $(id).disabled = v; }); }
