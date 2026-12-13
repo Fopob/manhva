@@ -129,5 +129,10 @@ $('removePageBtn').onclick=async()=>{if(!pages.length)return;if(!confirm('Уда
 $('deleteBookBtn').onclick=async()=>{if(!confirm('Удалить манхву и все её изображения?'))return;for(const p of pages)await remove('pages',p.id);await remove('books',activeBook.id);releaseUrls();activeBook=null;$('readerView').classList.add('hidden');$('libraryView').classList.remove('hidden');await refreshBooks();toast('Манхва удалена')};
 })();
 </script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="./supabase-config.js"></script>
+
+<script src="./shared-library.js"></script>
 </body>
 </html>
