@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c14">
+<title>NightManga — библиотека манхвы</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=qX_giQ8UGhmUXNtPysxg2C0rHog4TVaFt0LmDvb_xyddH28GTESZhA4fI7yCkWs8CAsmjrO3SKMeOXe9CsHfOIDtfM-gF2yt-Yq6FgjHqenFyaBXp-ddpPerCgYDY-LM7dM4Lg8DM8yXwSkWCsrPvdh5WNkpmxK51HkhaWxllozessv6z0wd1yM7MluFBYIZ9iodtwNCJiGk0Z9PwD7XzsPd2nKNYcgXNS2GDwNbpnngmmmOE8URkFHsUoWO0Ca9CXmXC6BSV9B88GkP9PkDxdG1Q_yrEmNtHNmC8QtxVLDTc82SvVBSCDLR-9W3rkdC7u82_4lLbmh-n8A979VfWJUk3jF364GSIGxS-BsJUclbBuuxu2e8MPZEIUuJFqVR58xu2Ss15ja24V5wQt0Zc1eq2SVACu5vS0aCh5KJugx3woItkJKRk46wwZOvlBaB6dwicSKzKhPts5KKBi77l7qRzQwwWF4rX4G006e_fNAvZ41IGyMAOkdDB338Zr6uMX-84d0bNotGHN4otqGdclYrfYJbGjkwrcsgM1fZQ3gm619IGg1satL7kMIK4Sx6fQYYlorQKki_XCJUfnxdCmPwOxM1JDY0hUWyJs-3dP19ovMwiew7MFA0Y8oOSKpKUlcFp1fFgN4P2kc18mPxM54HEdDhA7-JMWxdmBKCC0B2u5ZQFDsxtTQi72bOLVxW" charset="UTF-8"></script><style>
+:root{color-scheme:dark;--bg:#0b0c14;--panel:#151827;--panel2:#1d2234;--line:#30364c;--text:#f4f1fb;--muted:#a6abc0;--accent:#b991ff;--accent2:#7952bb;--danger:#e68b9c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292044 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.topbar{position:sticky;top:0;z-index:5;background:#0b0c14eF;backdrop-filter:blur(16px);border-bottom:1px solid #292e40;padding:14px clamp(14px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.11em}.brandmark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#8059c5,#34234f);font-size:21px}.brand span{color:var(--accent)}.subbrand{font-size:10px;color:var(--muted);letter-spacing:.18em;font-weight:600}
+.wrap{width:min(1120px,100% - 28px);margin:28px auto 70px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.2em;font-weight:800}.heading{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:5px 0}.muted{color:var(--muted)}.toolbar{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.btn{border:1px solid #9a77d3;background:linear-gradient(135deg,#8159c3,#624195);border-radius:10px;padding:10px 15px;font-weight:750;box-shadow:0 6px 20px #0003}.btn:hover{filter:brightness(1.12)}.btn.secondary{background:#20263a;border-color:#424963;box-shadow:none}.btn.danger{background:#3a202d;border-color:#78404f;color:#ffc4ce}.btn:disabled{opacity:.4;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:15px}.card{padding:0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.18s;min-width:0}.card:hover{transform:translateY(-3px);border-color:#8064ad}.cover{height:205px;background:linear-gradient(145deg,#29213f,#111625);display:grid;place-items:center;overflow:hidden;color:#c5a5ff;font-size:48px}.cover img{width:100%;height:100%;object-fit:cover}.cardbody{padding:13px}.cardtitle{font-weight:750;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted);margin-top:4px}
+.empty{border:1px dashed #555d77;border-radius:15px;padding:42px 18px;text-align:center;color:var(--muted);grid-column:1/-1}.empty .symbol{font-size:38px;margin-bottom:8px}
+.panel{background:linear-gradient(145deg,#171b2b,#111522);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:16px}
+input[type=text]{width:100%;background:#0d1120;border:1px solid #424963;border-radius:9px;padding:11px 12px;color:white;outline:none}input:focus{border-color:var(--accent)}
+.formrow{display:flex;gap:9px;align-items:center}.formrow input{flex:1;min-width:0}
+.hidden{display:none!important}.readerhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.thumbs{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 9px}.thumb{width:67px;height:91px;flex:none;border-radius:7px;object-fit:cover;background:#252a3b;border:2px solid transparent;cursor:pointer}.thumb.active{border-color:var(--accent);box-shadow:0 0 0 2px #b991ff33}
+.reader{background:#05060a;max-width:780px;margin:0 auto;border-radius:12px;overflow:hidden;min-height:180px}.page{display:block;width:100%;height:auto;margin:0 auto 5px}.reader-empty{padding:40px 15px;text-align:center;color:var(--muted)}.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px auto;max-width:780px}.navrow span{color:var(--muted);font-size:13px}.foot{text-align:center;color:#777f99;font-size:11px;margin-top:45px}
+dialog{background:#171b2b;color:var(--text);border:1px solid #55506c;border-radius:16px;width:min(460px,calc(100% - 28px));padding:20px;box-shadow:0 25px 100px #000a}dialog::backdrop{background:#05060acc;backdrop-filter:blur(4px)}.fieldlabel{display:block;font-size:13px;margin:12px 0 6px}.dialogactions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;background:#30234a;border:1px solid #8e6ab9;padding:11px 16px;border-radius:11px;box-shadow:0 8px 30px #0008;max-width:90vw}
+@media(max-width:520px){.wrap{margin-top:20px}.cover{height:170px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{padding:9px 11px}.topbar{padding:11px 14px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">✦</div><div>NIGHT<span>MANGA</span><div class="subbrand">ТВОЯ БИБЛИОТЕКА МАНХВ</div></div></div>
+ <div class="subbrand">PERSONAL READER</div>
+</header>
+<main class="wrap">
+ <section id="libraryView">
+  <div class="toolbar">
+   <div><div class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</div><h1 class="heading">Библиотека</h1><div class="muted">Собирай манхвы и читай их в длинной вертикальной ленте.</div></div>
+   <button class="btn" id="createOpen">＋ Добавить манхву</button>
+  </div>
+  <div id="libraryGrid" class="grid"></div>
+ </section>
+ <section id="readerView" class="hidden">
+  <div class="readerhead">
+   <div><button class="btn secondary" id="backBtn">← Библиотека</button><div class="eyebrow" style="margin-top:18px">ЧИТАЛЬНАЯ КОМНАТА</div><h1 class="heading" id="readerTitle"></h1><div class="muted" id="pageCount"></div></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="uploadBtn">＋ Добавить картинки</button><button class="btn secondary" id="deleteBookBtn">Удалить манхву</button></div>
+  </div>
+  <input id="fileInput" type="file" accept="image/*" multiple class="hidden">
+  <div class="panel">
+   <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:10px"><strong style="font-size:14px">Страницы</strong><span class="muted" style="font-size:12px">Нажми на миниатюру для перехода</span></div>
+   <div id="thumbs" class="thumbs"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0"><span class="muted" style="font-size:13px">Режим просмотра</span><button class="btn secondary" id="modeBtn">Показать выбранную</button></div>
+  <div id="reader" class="reader"></div>
+  <div class="navrow"><button class="btn secondary" id="prevBtn">← Назад</button><span id="position">0 / 0</span><button class="btn secondary" id="nextBtn">Вперёд →</button></div>
+  <div style="text-align:center"><button id="removePageBtn" class="btn danger" style="font-size:12px;padding:7px 11px">Удалить выбранную страницу</button></div>
+ </section>
+ <div class="foot">NIGHTMANGA · ТВОЁ ПРОСТРАНСТВО ДЛЯ ЧТЕНИЯ</div>
+</main>
+<dialog id="createDialog">
+ <div class="eyebrow">НОВАЯ КОЛЛЕКЦИЯ</div><h2 style="margin:5px 0 14px">Добавить манхву</h2>
+ <label class="fieldlabel" for="newTitle">Название</label><input id="newTitle" type="text" placeholder="Например: История государства и права">
+ <div class="dialogactions"><button class="btn secondary" id="cancelCreate">Отмена</button><button class="btn" id="confirmCreate">Создать</button></div>
+</dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+(()=> {
+'use strict';
+const $=id=>document.getElementById(id);
+const DB_NAME='nightmanga-db',DB_VERSION=1;
+let db=null,books=[],activeBook=null,pages=[],activeIndex=0,allMode=true,objectUrls=[];
+const request=indexedDB.open(DB_NAME,DB_VERSION);
+request.onupgradeneeded=()=>{const d=request.result;d.createObjectStore('books',{keyPath:'id'});d.createObjectStore('pages',{keyPath:'id'});};
+request.onsuccess=async()=>{db=request.result;await refreshBooks();};
+request.onerror=()=>toast('Не удалось открыть хранилище браузера. Попробуй другой браузер.');
+function store(name,mode='readonly'){return db.transaction(name,mode).objectStore(name)}
+function getAll(name){return new Promise((resolve,reject)=>{const r=store(name).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function save(name,value){return new Promise((resolve,reject)=>{const r=store(name,'readwrite').put(value);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function remove(name,key){return new Promise((resolve,reject)=>{const r=store(name,'readwrite').delete(key);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function uid(){return crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2)}
+function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function refreshBooks(){books=(await getAll('books')).sort((a,b)=>b.created-a.created);await renderLibrary()}
+async function renderLibrary(){
+ const grid=$('libraryGrid');grid.innerHTML='';
+ if(!books.length){grid.innerHTML='<div class="empty"><div class="symbol">📚</div><strong style="color:white">Библиотека пока пуста</strong><div style="margin-top:5px">Создай первую манхву и добавь в неё страницы.</div></div>';return}
+ const allPages=await getAll('pages');
+ for(const book of books){
+  const list=allPages.filter(p=>p.bookId===book.id).sort((a,b)=>a.order-b.order);
+  const card=document.createElement('button');card.className='card';
+  const cover=document.createElement('div');cover.className='cover';
+  if(list.length){const img=document.createElement('img');img.src=URL.createObjectURL(list[0].blob);cover.append(img)}else cover.textContent='✦';
+  const body=document.createElement('div');body.className='cardbody';body.innerHTML='<div class="cardtitle">'+escapeHtml(book.title)+'</div><div class="small">'+list.length+' страниц</div><div class="small" style="color:var(--accent);margin-top:12px">Открыть →</div>';
+  card.append(cover,body);card.addEventListener('click',()=>openBook(book.id));grid.append(card);
+ }
+}
+$('createOpen').onclick=()=>{$('newTitle').value='';$('createDialog').showModal();$('newTitle').focus()};
+$('cancelCreate').onclick=()=>$('createDialog').close();
+$('confirmCreate').onclick=async()=>{const title=$('newTitle').value.trim();if(!title){toast('Введи название манхвы.');return}const book={id:uid(),title,created:Date.now()};await save('books',book);$('createDialog').close();await refreshBooks();await openBook(book.id)};
+$('newTitle').addEventListener('keydown',e=>{if(e.key==='Enter')$('confirmCreate').click()});
+async function openBook(id){activeBook=books.find(b=>b.id===id);activeIndex=0;allMode=true;$('libraryView').classList.add('hidden');$('readerView').classList.remove('hidden');$('readerTitle').textContent=activeBook.title;await renderPages();window.scrollTo({top:0,behavior:'smooth'})}
+$('backBtn').onclick=async()=>{releaseUrls();$('readerView').classList.add('hidden');$('libraryView').classList.remove('hidden');activeBook=null;await refreshBooks();window.scrollTo({top:0,behavior:'smooth'})};
+$('uploadBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{
+ const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith('image/'));
+ if(!files.length)return;
+ const start=pages.length;
+ for(let i=0;i<files.length;i++)await save('pages',{id:uid(),bookId:activeBook.id,order:start+i,name:files[i].name,blob:files[i]});
+ activeIndex=start;allMode=true;await renderPages();toast('Добавлено изображений: '+files.length);e.target.value='';
+};
+async function loadPages(){return (await getAll('pages')).filter(p=>p.bookId===activeBook.id).sort((a,b)=>a.order-b.order)}
+function releaseUrls(){objectUrls.forEach(URL.revokeObjectURL);objectUrls=[]}
+async function renderPages(){
+ releaseUrls();pages=await loadPages();$('pageCount').textContent=pages.length+' изображений в этой манхве';$('thumbs').innerHTML='';$('reader').innerHTML='';
+ if(activeIndex>=pages.length)activeIndex=Math.max(0,pages.length-1);
+ if(!pages.length){$('thumbs').innerHTML='<span class="muted">Пока нет страниц</span>';$('reader').innerHTML='<div class="reader-empty"><div style="font-size:36px">🖼️</div><p>Добавь несколько изображений сразу.<br>Они выстроятся в длинную ленту.</p></div>';$('position').textContent='0 / 0';$('prevBtn').disabled=true;$('nextBtn').disabled=true;return}
+ pages.forEach((p,i)=>{
+  const url=URL.createObjectURL(p.blob);objectUrls.push(url);
+  const thumb=document.createElement('img');thumb.className='thumb'+(i===activeIndex?' active':'');thumb.src=url;thumb.alt='Страница '+(i+1);thumb.title=p.name;
+  thumb.onclick=()=>{activeIndex=i;allMode=false;renderPages()};$('thumbs').append(thumb);
+ });
+ if(allMode){pages.forEach((p,i)=>{const img=document.createElement('img');img.className='page';img.src=objectUrls[i];img.alt='Страница '+(i+1);img.loading=i>2?'lazy':'eager';$('reader').append(img)})}
+ else{const img=document.createElement('img');img.className='page';img.src=objectUrls[activeIndex];img.alt='Страница '+(activeIndex+1);$('reader').append(img)}
+ $('position').textContent=(activeIndex+1)+' / '+pages.length;
+ $('prevBtn').disabled=activeIndex===0;$('nextBtn').disabled=activeIndex===pages.length-1;
+ $('modeBtn').textContent=allMode?'Показать выбранную':'Показать все страницы';
+}
+$('modeBtn').onclick=()=>{allMode=!allMode;renderPages()};
+$('prevBtn').onclick=()=>{if(activeIndex>0){activeIndex--;allMode=false;renderPages()}};
+$('nextBtn').onclick=()=>{if(activeIndex<pages.length-1){activeIndex++;allMode=false;renderPages()}};
+$('removePageBtn').onclick=async()=>{if(!pages.length)return;if(!confirm('Удалить выбранную страницу?'))return;await remove('pages',pages[activeIndex].id);pages=await loadPages();for(let i=0;i<pages.length;i++){pages[i].order=i;await save('pages',pages[i])}activeIndex=Math.max(0,activeIndex-1);await renderPages();toast('Страница удалена')};
+$('deleteBookBtn').onclick=async()=>{if(!confirm('Удалить манхву и все её изображения?'))return;for(const p of pages)await remove('pages',p.id);await remove('books',activeBook.id);releaseUrls();activeBook=null;$('readerView').classList.add('hidden');$('libraryView').classList.remove('hidden');await refreshBooks();toast('Манхва удалена')};
+})();
+</script>
+</body>
+</html>
