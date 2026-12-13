@@ -8,6 +8,22 @@ let currentBook = null, currentPages = [], currentIndex = 0, readerMode = 'long'
 let readerUrls = [], imageScale = 100, pageWidth = 100, readerTheme = 'dark';
 let libraryRows = [];
 
+function readerSettingsKey() { return `nightmanga-reader-settings:${user?.id || 'guest'}`; }
+function loadReaderSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(readerSettingsKey()) || 'null');
+    if (!saved || typeof saved !== 'object') throw new Error('No saved settings');
+    pageWidth = Math.min(100, Math.max(45, Number(saved.pageWidth) || 100));
+    imageScale = Math.min(125, Math.max(75, Number(saved.imageScale) || 100));
+    readerTheme = ['black','dark','light'].includes(saved.readerTheme) ? saved.readerTheme : 'black';
+  } catch {
+    pageWidth = 100; imageScale = 100; readerTheme = 'black';
+  }
+}
+function saveReaderSettings() {
+  try { localStorage.setItem(readerSettingsKey(), JSON.stringify({pageWidth,imageScale,readerTheme})); } catch {}
+}
+
 function mount() {
   const section = document.createElement('section');
   section.id = 'sharedLibrary';
@@ -204,6 +220,7 @@ async function renderQueue() {
 }
 async function syncAuth() {
   const { data: { session } } = await sb.auth.getSession(); user = session?.user || null;
+  loadReaderSettings();
   $('nmAuth').classList.toggle('hidden',!!user); $('nmAccount').classList.toggle('hidden',!user);
   isAdmin = user?.app_metadata?.role === 'admin';
   $('nmAdmin').classList.toggle('hidden',!isAdmin);
@@ -337,10 +354,10 @@ function closeReader() {
 function bindReaderControls() {
   $('nmBack').onclick=closeReader;
   $('nmMode').onchange=()=>{readerMode=$('nmMode').value;renderReader();if(readerMode==='long')scrollToCurrent(false);};
-  $('nmTheme').onchange=()=>{readerTheme=$('nmTheme').value;applyReaderStyle();};
-  $('nmWidth').oninput=()=>{pageWidth=Number($('nmWidth').value);$('nmWidthVal').textContent=pageWidth+'%';applyReaderStyle();};
-  $('nmScale').oninput=()=>{imageScale=Number($('nmScale').value);$('nmScaleVal').textContent=imageScale+'%';applyReaderStyle();};
-  $('nmResetView').onclick=()=>{pageWidth=100;imageScale=100;readerTheme='black';$('nmWidth').value=100;$('nmScale').value=100;$('nmTheme').value='black';$('nmWidthVal').textContent='100%';$('nmScaleVal').textContent='100%';applyReaderStyle();};
+  $('nmTheme').onchange=()=>{readerTheme=$('nmTheme').value;applyReaderStyle();saveReaderSettings();};
+  $('nmWidth').oninput=()=>{pageWidth=Number($('nmWidth').value);$('nmWidthVal').textContent=pageWidth+'%';applyReaderStyle();saveReaderSettings();};
+  $('nmScale').oninput=()=>{imageScale=Number($('nmScale').value);$('nmScaleVal').textContent=imageScale+'%';applyReaderStyle();saveReaderSettings();};
+  $('nmResetView').onclick=()=>{pageWidth=100;imageScale=100;readerTheme='black';$('nmWidth').value=100;$('nmScale').value=100;$('nmTheme').value='black';$('nmWidthVal').textContent='100%';$('nmScaleVal').textContent='100%';applyReaderStyle();saveReaderSettings();};
   $('nmPrev').onclick=()=>changePage(-1); $('nmNext').onclick=()=>changePage(1);
   $('nmFullscreen').onclick=async()=>{try{const el=$('nmReaderView');if(!document.fullscreenElement)await el.requestFullscreen();else await document.exitFullscreen();}catch{say('nmReaderInfo','Полноэкранный режим недоступен в этом браузере.');}};
   window.addEventListener('scroll',updateProgressFromScroll,{passive:true});
